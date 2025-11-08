@@ -16,7 +16,7 @@
     function init() {
         themeManager.init();
         $("#button_1").click(function () {
-            loadJSX('script.jsx');
+            loadJSX('open_create_Folder.jsx');
         });
     }
     init();
