@@ -3,10 +3,12 @@
 // Если папка не найдена, предлагает ее создать, а затем создает и открывает ее
 // (если ответ 'ДА') или без сообщений завершает свою работу (если ответ 'НЕТ').
 
-var noveloxServer = '//10.168.60.88/';
+var server = '//10.168.60.88/';
 var noveloxWork = 'NoveloxWork/';
-var noveloxWorkFolder = new Folder(noveloxServer + noveloxWork);
-if (noveloxWorkFolder.exists) {
+var totalpackWork = '2000_TOTALPACK/';
+var noveloxWorkFolder = new Folder(server + noveloxWork);
+var totalpackWorkFolder = new Folder(server + noveloxWork + totalpackWork);
+if ((noveloxWorkFolder.exists) && (totalpackWorkFolder.exists)) {
       var order;
       order = prompt('Введите номер заказа...',  '', '     Открыть папку заказа в проводнике Windows');
 // Проверяем введено ли что-нибудь
@@ -22,7 +24,8 @@ if (noveloxWorkFolder.exists) {
           var orderName = new Object();
               orderName.customer = order.substr(0,3);
               orderName.order = order.substr(4,3);
-          var customerFolderName = getCustomerFolderName(orderName.customer, noveloxWorkFolder);
+              orderName.character = 3;
+          var customerFolderName = getCustomerFolderName(orderName.customer, noveloxWorkFolder, orderName.character);
           var customerFolder = new Folder(noveloxWorkFolder + '/' + customerFolderName);
           if (!customerFolder.exists) { // Проверяем наличие папки заказчика
             var newCustomerName = prompt('Папка заказчика не существует.\nВведите имя нового заказчика русскими буквами.\nВ имени можно использовать пробелы.\nНедопустимые символы +=[]:*?;«,./\<>| будут удалены из имени.',  '', '     Создать папку для нового заказчика');
@@ -41,7 +44,7 @@ if (noveloxWorkFolder.exists) {
                     };
                     orderFolder.execute();
                 } else {
-                    alert('Имя заказазчика не введено!');
+                    alert('Имя заказчика не введено!');
                 };
             };
           } else {
@@ -67,11 +70,55 @@ if (noveloxWorkFolder.exists) {
       break;
 
       case 8:
-        var pattern = new RegExp("\\d{4}\\u002d\\d{3}"); // Шаблон номера заказа
-        if (pattern.test(order)) {
-          alert('хххх-ххх. Папка NoveloxWork/2000_TOTALPACK');
+      var pattern = new RegExp("\\d{4}\\u002d\\d{3}"); // Шаблон номера заказа
+      if (pattern.test(order)) {
+        var orderName = new Object();
+            orderName.customer = order.substr(0,4);
+            orderName.order = order.substr(5,3);
+            orderName.character = 4;
+        var customerFolderName = getCustomerFolderName(orderName.customer, totalpackWorkFolder, orderName.character);
+        var customerFolder = new Folder(totalpackWorkFolder + '/' + customerFolderName);
+        if (!customerFolder.exists) { // Проверяем наличие папки заказчика
+          var newCustomerName = prompt('Папка заказчика не существует.\nВведите имя нового заказчика русскими буквами.\nВ имени можно использовать пробелы.\nНедопустимые символы +=[]:*?;«,./\<>| будут удалены из имени.',  '', '     Создать папку для нового заказчика');
+          if (newCustomerName != null) { // Проверяем введено ли что-нибудь
+              if (newCustomerName.length > 0) {
+                  customerFolderName = getNewCustomerFolderName(orderName.customer, newCustomerName);
+                  customerFolder = new Folder(totalpackWorkFolder + '/' + customerFolderName);
+                  customerFolder.create();
+                  var orderFolder = new Folder(totalpackWorkFolder + '/' + customerFolderName + '/' + order + '/');
+                  var subFolder = new Array('1-In', '2-One', '3-BS', '4-Out', '5-Docs');
+                  orderFolder.create();
+                  for (var i = 0; i < 5; i++) {
+                    var subFolderName = subFolder[i];
+                    var newFolder = new Folder(totalpackWorkFolder + '/' + customerFolderName + '/' + order + '/' + subFolderName);
+                    newFolder.create();
+                  };
+                  orderFolder.execute();
+              } else {
+                  alert('Имя заказчика не введено!');
+              };
+          };
+        } else {
+            var orderFolder = new Folder(totalpackWorkFolder + '/' + customerFolderName + '/' + order + '/');
+            if (orderFolder.exists) {
+                orderFolder.execute(); // Открываем папку заказа в проводнике Windows
+            } else {
+                var newOrder;
+                newOrder = confirm ('Папка заказа не найдена! Создать новый заказ?', false, '     Создать новый заказ с номером ' + order);
+                if (newOrder) {
+                  var subFolder = new Array('1-In', '2-One', '3-BS', '4-Out', '5-Docs');
+                  orderFolder.create();
+                  for (var i = 0; i < 5; i++) {
+                    var subFolderName = subFolder[i];
+                    var newFolder = new Folder(totalpackWorkFolder + '/' + customerFolderName + '/' + order + '/' + subFolderName);
+                    newFolder.create();
+                  };
+                  orderFolder.execute();
+                  };
+              };
         };
-      break;
+      };
+    break;
     };
 // Сообщения об ошибках
     } else {
@@ -79,18 +126,18 @@ if (noveloxWorkFolder.exists) {
     }
   };
 } else {
-    alert('Папка NoveloxWork недоступна!');
+    alert('Папка NoveloxWork или 2000_TOTALPACK недоступна!\nПроверьте подключение к сетевым папкам.');
   };
 
 ///////////////////
 // Блок функций  //
 ///////////////////
 
-function getCustomerFolderName(ord, fold) {
+function getCustomerFolderName(ord, fold, sym) {
   var folderArr = fold.getFiles();
   for (var i = 0; i < folderArr.length; i++) {
     var custFolderName = folderArr[i].name;
-    var custNumber = custFolderName.substr(0,3);
+    var custNumber = custFolderName.substr(0,sym);
     if (custNumber === ord) {
       var folderName = custFolderName;
     };

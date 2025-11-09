@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ExtensionManifest Version="5.0" ExtensionBundleId="Actions" ExtensionBundleVersion="1.0.0" ExtensionBundleName="Actions" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<ExtensionManifest
+		Version="5.0"
+		ExtensionBundleId="Actions"
+		ExtensionBundleVersion="1.0.0"
+		ExtensionBundleName="Actions"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Author>
+		  <![CDATA[Roman Sergeev]]>
+	</Author>
+	<Contact mailto="robespier127@gmail.com">
+			<![CDATA[robespier127@gmail.com]]>
+	</Contact>
+	<Abstract href="#">
+			<![CDATA[A collection of scripts for Adobe Illustrator]]>
+	</Abstract>
 	<ExtensionList>
 		<Extension Id="Actions" Version="1.0.0" />
 	</ExtensionList>
@@ -26,10 +40,10 @@
 				</Lifecycle>
 				<UI>
 					<Type>Panel</Type>
-					<Menu>My Actions</Menu>
+					<Menu>Novelox Actions</Menu>
 					<Geometry>
 						<Size>
-							<Height>50</Height>
+							<Height>40</Height>
 							<Width>200</Width>
 						</Size>
 					</Geometry>
